@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WARRIOR FITNESS — Essaouira</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --yellow: #FFD000;
+      --black: #0A0A0A;
+      --dark: #111111;
+      --dark2: #1A1A1A;
+      --dark3: #222222;
+      --gray: #888888;
+      --white: #F5F5F0;
+      --red: #FF2A2A;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: 'Barlow', sans-serif; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--yellow); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 70px;
+      background: rgba(10,10,10,0.96);
+      border-bottom: 2px solid var(--yellow);
+      backdrop-filter: blur(10px);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 3px;
+      color: var(--yellow); text-decoration: none; display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.9rem;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--white); text-decoration: none;
+      transition: color 0.2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--yellow); transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--yellow) !important; color: var(--black) !important;
+      padding: 8px 22px; font-weight: 900 !important;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .nav-cta:hover { background: var(--white) !important; }
+    .nav-cta::after { display: none !important; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .hamburger span { display: block; width: 26px; height: 2px; background: var(--yellow); }
+
+    /* MOBILE NAV */
+    .mobile-nav {
+      display: none; position: fixed; top: 70px; left: 0; right: 0;
+      background: rgba(10,10,10,0.98); border-bottom: 2px solid var(--yellow);
+      padding: 20px 8vw; z-index: 999; flex-direction: column;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.4rem;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--white); text-decoration: none;
+      padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06); transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--yellow); }
+
+    /* HERO */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 120px 8vw 80px; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(135deg, rgba(255,208,0,0.07) 0%, transparent 60%),
+        repeating-linear-gradient(-45deg, transparent, transparent 30px, rgba(255,208,0,0.025) 30px, rgba(255,208,0,0.025) 60px),
+        var(--black);
+    }
+    .hero-stripe {
+      position: absolute; top: 0; right: 0; width: 42vw; height: 100%;
+      background: repeating-linear-gradient(-45deg, var(--yellow), var(--yellow) 28px, var(--black) 28px, var(--black) 56px);
+      opacity: 0.06; z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 4px; text-transform: uppercase; color: var(--yellow); margin-bottom: 20px;
+    }
+    .hero-tag::before { content: ''; display: block; width: 40px; height: 2px; background: var(--yellow); }
+    .hero-h1 {
+      font-family: 'Bebas Neue', sans-serif; font-size: clamp(5rem, 13vw, 10rem);
+      line-height: 0.88; letter-spacing: 2px; margin-bottom: 10px;
+    }
+    .hero-h1 .y { color: var(--yellow); }
+    .hero-sub {
+      font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.3rem, 3vw, 2.4rem);
+      letter-spacing: 8px; color: var(--gray); margin-bottom: 28px;
+    }
+    .hero-desc { font-size: 1rem; line-height: 1.75; color: #aaa; max-width: 460px; margin-bottom: 44px; }
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 0.95rem;
+      letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+      background: var(--yellow); color: var(--black); padding: 15px 34px;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      transition: all 0.25s; border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--white); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.95rem;
+      letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+      background: transparent; color: var(--white); padding: 13px 32px;
+      border: 2px solid rgba(255,255,255,0.25);
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      transition: all 0.25s; cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+    .hero-stats {
+      display: flex; gap: 50px; margin-top: 60px; position: relative; z-index: 1;
+    }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--yellow); line-height: 1; }
+    .stat-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gray); margin-top: 4px; }
+    .hero-scroll {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--gray); z-index: 1;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll::after { content: ''; display: block; width: 1px; height: 36px; background: linear-gradient(var(--yellow), transparent); }
+    @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+    /* TICKER */
+    .ticker-wrap { background: var(--yellow); padding: 14px 0; overflow: hidden; white-space: nowrap; }
+    .ticker-inner { display: inline-flex; animation: ticker 22s linear infinite; }
+    .ticker-item { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 4px; color: var(--black); padding: 0 36px; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* SECTION BASE */
+    section { padding: 96px 8vw; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.78rem;
+      letter-spacing: 5px; text-transform: uppercase; color: var(--yellow); margin-bottom: 18px;
+    }
+    .section-tag::before { content: ''; display: block; width: 28px; height: 2px; background: var(--yellow); }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 6.5vw, 5rem);
+      line-height: 0.9; letter-spacing: 2px; margin-bottom: 22px;
+    }
+    .section-title .y { color: var(--yellow); }
+
+    /* ABOUT */
+    #about { background: var(--dark); position: relative; overflow: hidden; }
+    #about::before {
+      content: 'WARRIOR'; position: absolute; right: -3vw; top: 50%; transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif; font-size: 18vw; color: rgba(255,208,0,0.03);
+      pointer-events: none; white-space: nowrap; z-index: 0;
+    }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+    .about-body { font-size: 1rem; line-height: 1.85; color: #aaa; margin-bottom: 28px; }
+    .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .feature-item { display: flex; align-items: center; gap: 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; }
+    .feature-icon { width: 30px; height: 30px; background: var(--yellow); color: var(--black); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%); }
+    .about-img-stack { position: relative; height: 460px; }
+    .about-img-box { position: absolute; border: 3px solid var(--yellow); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .about-img-box:nth-child(1) { width: 68%; height: 320px; top: 0; left: 0; background: linear-gradient(135deg, #1c1c1c, #282828); }
+    .about-img-box:nth-child(2) { width: 52%; height: 220px; bottom: 0; right: 0; border-color: rgba(255,208,0,0.35); background: linear-gradient(135deg, #222, #2f2f2f); }
+    .rating-badge {
+      position: absolute; top: 18px; right: -16px; background: var(--yellow); color: var(--black);
+      padding: 14px 18px; text-align: center; z-index: 2;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .rating-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; line-height: 1; }
+    .rating-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+
+    /* FACILITIES */
+    #facilities { background: var(--black); }
+    .facilities-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 20px; }
+    .facilities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .facility-card {
+      background: var(--dark2); padding: 38px 30px; position: relative;
+      overflow: hidden; transition: all 0.3s; border-bottom: 2px solid transparent;
+    }
+    .facility-card:hover { background: var(--dark3); border-bottom-color: var(--yellow); transform: translateY(-4px); }
+    .facility-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--yellow); transition: height 0.3s; }
+    .facility-card:hover::before { height: 100%; }
+    .facility-icon { font-size: 2.2rem; margin-bottom: 18px; display: block; }
+    .facility-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+    .facility-desc { font-size: 0.88rem; line-height: 1.7; color: #777; }
+    .facility-number { position: absolute; top: 16px; right: 18px; font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: rgba(255,208,0,0.07); line-height: 1; }
+
+    /* MEMBERSHIP */
+    #membership { background: var(--dark); position: relative; overflow: hidden; }
+    #membership::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,208,0,0.012) 40px, rgba(255,208,0,0.012) 80px); pointer-events: none; }
+    .membership-intro { text-align: center; margin-bottom: 64px; }
+    .membership-intro .section-tag { justify-content: center; }
+    .membership-intro .section-tag::before { display: none; }
+    .membership-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; position: relative; z-index: 1; }
+    .plan-card {
+      background: var(--dark2); border: 1px solid rgba(255,255,255,0.06);
+      padding: 34px 20px; text-align: center; position: relative;
+      transition: all 0.3s;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+    .plan-card:hover { border-color: var(--yellow); transform: translateY(-8px); }
+    .plan-card.popular { background: var(--yellow); border-color: var(--yellow); color: var(--black); transform: scale(1.05); }
+    .plan-card.popular:hover { transform: scale(1.05) translateY(-8px); }
+    .popular-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--red); color: white; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 0.68rem; letter-spacing: 3px; padding: 4px 12px;
+      text-transform: uppercase; white-space: nowrap;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+    .plan-duration { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gray); margin-bottom: 10px; }
+    .plan-card.popular .plan-duration { color: rgba(0,0,0,0.55); }
+    .plan-price { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; line-height: 1; color: var(--yellow); margin-bottom: 2px; }
+    .plan-card.popular .plan-price { color: var(--black); }
+    .plan-currency { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 0.9rem; vertical-align: super; margin-right: 2px; }
+    .plan-unit { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; color: var(--gray); margin-bottom: 20px; }
+    .plan-card.popular .plan-unit { color: rgba(0,0,0,0.5); }
+    .plan-divider { height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 18px; }
+    .plan-card.popular .plan-divider { background: rgba(0,0,0,0.12); }
+    .plan-perks { list-style: none; font-size: 0.82rem; line-height: 2.1; color: #999; margin-bottom: 24px; }
+    .plan-card.popular .plan-perks { color: rgba(0,0,0,0.65); }
+    .plan-perks li::before { content: '✓ '; color: var(--yellow); font-weight: 700; }
+    .plan-card.popular .plan-perks li::before { color: var(--black); }
+    .assurance-note { text-align: center; margin-top: 36px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; letter-spacing: 2px; color: var(--gray); position: relative; z-index: 1; }
+    .assurance-note strong { color: var(--yellow); }
+
+    /* HOURS */
+    #hours { background: var(--yellow); color: var(--black); padding: 80px 8vw; }
+    #hours .section-tag { color: rgba(0,0,0,0.45); }
+    #hours .section-tag::before { background: rgba(0,0,0,0.25); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid rgba(0,0,0,0.1); }
+    .hours-table td { padding: 16px 0; font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+    .hours-table td:last-child { text-align: right; font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 3px; }
+    .hours-right { background: var(--black); padding: 44px 38px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px)); }
+    .hours-right-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; color: var(--yellow); letter-spacing: 3px; margin-bottom: 14px; }
+    .hours-right-body { color: #aaa; line-height: 1.8; font-size: 0.97rem; margin-bottom: 24px; }
+    .location-tag { display: inline-flex; align-items: center; gap: 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; color: var(--white); background: rgba(255,208,0,0.1); border: 1px solid rgba(255,208,0,0.3); padding: 11px 18px; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--black); }
+    .testimonials-header { text-align: center; margin-bottom: 56px; }
+    .testimonials-header .section-tag { justify-content: center; }
+    .testimonials-header .section-tag::before { display: none; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .review-card { background: var(--dark2); padding: 34px; border: 1px solid rgba(255,255,255,0.05); position: relative; transition: all 0.3s; }
+    .review-card:hover { border-color: rgba(255,208,0,0.3); transform: translateY(-4px); }
+    .review-card::before { content: '"'; position: absolute; top: 18px; right: 22px; font-family: 'Bebas Neue', sans-serif; font-size: 4.5rem; color: rgba(255,208,0,0.07); line-height: 1; }
+    .review-stars { color: var(--yellow); font-size: 0.95rem; letter-spacing: 2px; margin-bottom: 14px; }
+    .review-text { font-size: 0.93rem; line-height: 1.8; color: #bbb; margin-bottom: 22px; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-avatar { width: 38px; height: 38px; background: var(--yellow); color: var(--black); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%); flex-shrink: 0; }
+    .reviewer-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase; }
+    .reviewer-tag { font-size: 0.76rem; color: var(--gray); margin-top: 2px; }
+
+    /* CONTACT */
+    #contact { background: var(--dark); position: relative; overflow: hidden; }
+    #contact::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,208,0,0.012) 40px, rgba(255,208,0,0.012) 80px); pointer-events: none; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; position: relative; z-index: 1; }
+    .contact-info-items { display: flex; flex-direction: column; gap: 22px; margin-top: 36px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 18px; }
+    .contact-icon-box { width: 46px; height: 46px; background: rgba(255,208,0,0.08); border: 1px solid rgba(255,208,0,0.25); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-item-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--yellow); margin-bottom: 3px; }
+    .contact-item-value { font-size: 0.97rem; color: var(--white); line-height: 1.5; }
+    .contact-form-wrap { background: var(--dark2); padding: 44px 38px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px)); }
+    .form-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 3px; color: var(--yellow); margin-bottom: 28px; }
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gray); margin-bottom: 7px; }
+    .form-input, .form-select, .form-textarea { width: 100%; background: var(--dark3); border: 1px solid rgba(255,255,255,0.07); color: var(--white); padding: 13px 15px; font-family: 'Barlow', sans-serif; font-size: 0.93rem; outline: none; transition: border-color 0.25s; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--yellow); }
+    .form-select option { background: var(--dark3); }
+    .form-textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .social-links { display: flex; gap: 10px; margin-top: 36px; }
+    .social-link { width: 42px; height: 42px; background: rgba(255,208,0,0.08); border: 1px solid rgba(255,208,0,0.25); color: var(--yellow); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1rem; transition: all 0.25s; }
+    .social-link:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+
+    /* FOOTER */
+    footer { background: var(--black); border-top: 1px solid rgba(255,208,0,0.18); padding: 36px 8vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 3px; color: var(--yellow); }
+    .footer-logo span { color: rgba(255,255,255,0.35); }
+    .footer-copy { font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 2px; color: var(--gray); text-transform: uppercase; }
+    .footer-motto { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 4px; color: rgba(255,208,0,0.35); }
+
+    /* FADE IN */
+    .fi { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fi.v { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1050px) {
+      .membership-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .about-grid, .hours-grid, .contact-grid { grid-template-columns: 1fr; gap: 44px; }
+      .about-img-stack { height: 320px; }
+      .facilities-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .membership-grid { grid-template-columns: repeat(2, 1fr); }
+      .plan-card.popular { transform: none; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 68px 6vw; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .facilities-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 28px; }
+      .about-features { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .membership-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 380px) {
+      .membership-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">⚔ WARRIOR <span>FITNESS</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À Propos</a></li>
+    <li><a href="#facilities">Équipements</a></li>
+    <li><a href="#membership">Tarifs</a></li>
+    <li><a href="#hours">Horaires</a></li>
+    <li><a href="#testimonials">Avis</a></li>
+    <li><a href="#contact" class="nav-cta">Rejoindre</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#about" onclick="closeMobileNav()">À Propos</a>
+  <a href="#facilities" onclick="closeMobileNav()">Équipements</a>
+  <a href="#membership" onclick="closeMobileNav()">Tarifs</a>
+  <a href="#hours" onclick="closeMobileNav()">Horaires</a>
+  <a href="#testimonials" onclick="closeMobileNav()">Avis</a>
+  <a href="#contact" onclick="closeMobileNav()">Rejoindre</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-content" id="heroContent">
+    <div class="hero-tag">⚔ Essaouira's #1 Gym</div>
+    <h1 class="hero-h1"><span class="y">WARRIOR</span><br>FITNESS</h1>
+    <p class="hero-sub">No Pain · No Gain · Essaouira</p>
+    <p class="hero-desc">Forgez votre corps, dépassez vos limites. Un espace de combat conçu pour les vrais guerriers d'Essaouira — équipements premium, ambiance électrique, communauté solide.</p>
+    <div class="hero-buttons">
+      <a href="#membership" class="btn-primary">⚡ Voir les Tarifs</a>
+      <a href="#contact" class="btn-outline">📞 Nous Contacter</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">4.4<span style="font-size:1.4rem">★</span></div>
+        <div class="stat-label">Note Google</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">31+</div>
+        <div class="stat-label">Avis Clients</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30<span style="font-size:1.2rem">dh</span></div>
+        <div class="stat-label">Séance Journée</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6j/7</div>
+        <div class="stat-label">Ouvert</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">WARRIOR FITNESS</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">BRING YOUR GOOD VIBES ONLY</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">NO PAIN NO GAIN</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">WORK HARD DREAM BIG</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">ESSAOUIRA'S BEST GYM</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">WARRIOR FITNESS</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">BRING YOUR GOOD VIBES ONLY</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">NO PAIN NO GAIN</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">WORK HARD DREAM BIG</span>
+    <span class="ticker-item">✦</span>
+    <span class="ticker-item">ESSAOUIRA'S BEST GYM</span>
+    <span class="ticker-item">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-tag fi">À Propos de Nous</div>
+      <h2 class="section-title fi d1">LE <span class="y">MEILLEUR</span><br>GYM DE<br>ESSAOUIRA</h2>
+      <p class="about-body fi d2">Warrior Fitness est bien plus qu'une salle de sport — c'est un état d'esprit. Conçu pour les passionnés de musculation et de fitness, notre espace combine équipements de pointe, atmosphère motivante et une vraie communauté. Que vous soyez débutant ou athlète confirmé, vous trouverez ici l'environnement parfait pour atteindre vos objectifs.</p>
+      <p class="about-body fi d2">Mixte hommes et femmes, ouvert 6 jours sur 7, et noté parmi les meilleurs d'Essaouira par nos membres sur Google.</p>
+      <div class="about-features fi d3">
+        <div class="feature-item"><div class="feature-icon">♂♀</div> Mixte H&amp;F</div>
+        <div class="feature-item"><div class="feature-icon">⚡</div> Équipement Neuf</div>
+        <div class="feature-item"><div class="feature-icon">🌍</div> Ambiance Elite</div>
+        <div class="feature-item"><div class="feature-icon">💊</div> Suppléments</div>
+        <div class="feature-item"><div class="feature-icon">🔒</div> Assurance Incluse</div>
+        <div class="feature-item"><div class="feature-icon">🏆</div> Staff Professionnel</div>
+      </div>
+    </div>
+    <div class="fi d2">
+      <div class="about-img-stack">
+        <div class="about-img-box">
+          <div style="text-align:center; padding:24px;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:3.8rem; color:var(--yellow); letter-spacing:4px; line-height:1;">WARRIOR</div>
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:#666; letter-spacing:8px; margin-top:4px;">FITNESS GYM</div>
+            <div style="width:50px;height:3px;background:var(--yellow);margin:16px auto 0;"></div>
+            <div style="font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; letter-spacing:4px; color:#555; margin-top:14px; text-transform:uppercase;">Essaouira, Maroc</div>
+          </div>
+        </div>
+        <div class="about-img-box" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+          <div style="font-size:2.2rem;">🏋️</div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.8rem; letter-spacing:4px; color:#666; text-transform:uppercase;">Zone Premium</div>
+        </div>
+        <div class="rating-badge">
+          <div class="rating-num">4.4</div>
+          <div style="color:rgba(0,0,0,0.6); font-size:0.75rem; letter-spacing:2px;">★★★★★</div>
+          <div class="rating-sub">Google Reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities">
+  <div class="facilities-header">
+    <div>
+      <div class="section-tag fi">Nos Équipements</div>
+      <h2 class="section-title fi d1">TOUT CE DONT<br>VOUS AVEZ <span class="y">BESOIN</span></h2>
+    </div>
+    <p style="max-width:300px; color:#777; font-size:0.92rem; line-height:1.75;" class="fi d2">Des machines premium, des espaces dédiés et une ambiance unique pour pousser vos limites chaque séance.</p>
+  </div>
+  <div class="facilities-grid">
+    <div class="facility-card fi">
+      <span class="facility-number">01</span>
+      <span class="facility-icon">💪</span>
+      <div class="facility-name">Zone Musculation</div>
+      <p class="facility-desc">Espace spacieux avec machines professionnelles, barres libres, haltères et tout le nécessaire pour la musculation intensive.</p>
+    </div>
+    <div class="facility-card fi d1">
+      <span class="facility-number">02</span>
+      <span class="facility-icon">🚴</span>
+      <div class="facility-name">Cardio</div>
+      <p class="facility-desc">Vélos, tapis et équipements cardio pour l'endurance et les séances HIIT. Idéal pour l'échauffement ou la récupération active.</p>
+    </div>
+    <div class="facility-card fi d2">
+      <span class="facility-number">03</span>
+      <span class="facility-icon">🏃</span>
+      <div class="facility-name">Espace Fonctionnel</div>
+      <p class="facility-desc">Zone ouverte marquée pour les exercices fonctionnels, les étirements, et les entraînements au poids du corps.</p>
+    </div>
+    <div class="facility-card fi">
+      <span class="facility-number">04</span>
+      <span class="facility-icon">⚙️</span>
+      <div class="facility-name">Machines Guidées</div>
+      <p class="facility-desc">Appareils de dernière génération pour isoler chaque groupe musculaire avec précision, sécurité et efficacité maximale.</p>
+    </div>
+    <div class="facility-card fi d1">
+      <span class="facility-number">05</span>
+      <span class="facility-icon">🥤</span>
+      <div class="facility-name">Suppléments</div>
+      <p class="facility-desc">Vente de protéines, créatine et compléments alimentaires directement en salle pour optimiser vos performances.</p>
+    </div>
+    <div class="facility-card fi d2">
+      <span class="facility-number">06</span>
+      <span class="facility-icon">🚿</span>
+      <div class="facility-name">Vestiaires Séparés</div>
+      <p class="facility-desc">Vestiaires hommes et femmes distincts pour votre confort total avant et après chaque entraînement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+  <div class="membership-intro fi">
+    <div class="section-tag">Nos Tarifs</div>
+    <h2 class="section-title">CHOISISSEZ<br>VOTRE <span class="y">FORMULE</span></h2>
+    <p style="color:#888; max-width:480px; margin: 0 auto; font-size:0.97rem; line-height:1.75;">Des prix accessibles pour tous les niveaux. Commencez dès aujourd'hui — une séance suffit pour être accroché.</p>
+  </div>
+  <div class="membership-grid">
+    <div class="plan-card fi">
+      <div class="plan-duration">1 Séance</div>
+      <div class="plan-price"><span class="plan-currency">DH</span>30</div>
+      <div class="plan-unit">Accès journée</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-perks">
+        <li>Accès illimité 1 jour</li>
+        <li>Tous équipements</li>
+        <li>Sans engagement</li>
+      </ul>
+      <a href="#contact" class="btn-outline" style="width:100%; justify-content:center; font-size:0.82rem; padding:11px;">Commencer</a>
+    </div>
+    <div class="plan-card fi d1">
+      <div class="plan-duration">1 Mois</div>
+      <div class="plan-price"><span class="plan-currency">DH</span>250</div>
+      <div class="plan-unit">Par mois</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-perks">
+        <li>Accès illimité</li>
+        <li>Tous équipements</li>
+        <li>Flexible</li>
+      </ul>
+      <a href="#contact" class="btn-outline" style="width:100%; justify-content:center; font-size:0.82rem; padding:11px;">Commencer</a>
+    </div>
+    <div class="plan-card popular fi d2">
+      <div class="popular-badge">🔥 Populaire</div>
+      <div class="plan-duration">3 Mois</div>
+      <div class="plan-price"><span class="plan-currency">DH</span>700</div>
+      <div class="plan-unit">≈ 233 DH / mois</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-perks">
+        <li>Accès illimité</li>
+        <li>Tous équipements</li>
+        <li>Meilleur rapport Q/P</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="width:100%; justify-content:center; font-size:0.82rem; padding:11px;">Commencer</a>
+    </div>
+    <div class="plan-card fi d3">
+      <div class="plan-duration">6 Mois</div>
+      <div class="plan-price"><span class="plan-currency">DH</span>1300</div>
+      <div class="plan-unit">≈ 217 DH / mois</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-perks">
+        <li>Accès illimité</li>
+        <li>Tous équipements</li>
+        <li>Économisez 200 DH</li>
+      </ul>
+      <a href="#contact" class="btn-outline" style="width:100%; justify-content:center; font-size:0.82rem; padding:11px;">Commencer</a>
+    </div>
+    <div class="plan-card fi d4">
+      <div class="plan-duration">12 Mois</div>
+      <div class="plan-price"><span class="plan-currency">DH</span>2500</div>
+      <div class="plan-unit">≈ 208 DH / mois</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-perks">
+        <li>Accès illimité</li>
+        <li>Tous équipements</li>
+        <li>Économisez 500 DH</li>
+      </ul>
+      <a href="#contact" class="btn-outline" style="width:100%; justify-content:center; font-size:0.82rem; padding:11px;">Commencer</a>
+    </div>
+  </div>
+  <p class="assurance-note fi">⚠ <strong>+50 DH d'assurance</strong> requis à l'inscription · Prix en Dirhams Marocains (MAD)</p>
+</section>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="hours-grid">
+    <div>
+      <div class="section-tag">Horaires d'Ouverture</div>
+      <h2 class="section-title" style="color:var(--black);">ON EST LÀ<br>POUR <span style="color:rgba(0,0,0,0.5)">VOUS</span></h2>
+      <table class="hours-table">
+        <tr><td>Lundi</td><td>9:00 — 22:00</td></tr>
+        <tr><td>Mardi</td><td>9:00 — 22:00</td></tr>
+        <tr><td>Mercredi</td><td>9:00 — 22:00</td></tr>
+        <tr><td>Jeudi</td><td>9:00 — 22:00</td></tr>
+        <tr><td>Vendredi</td><td>14:00 — 22:00</td></tr>
+        <tr><td>Samedi</td><td>9:00 — 22:00</td></tr>
+        <tr style="border-bottom:none;"><td style="color:rgba(0,0,0,0.35)">Dimanche</td><td style="color:rgba(0,0,0,0.35)">Fermé</td></tr>
+      </table>
+    </div>
+    <div class="hours-right">
+      <div class="hours-right-title">VITE, ENTREZ !</div>
+      <p class="hours-right-body">Warrior Fitness accueille hommes et femmes simultanément dans un espace mixte respectueux. Pas besoin de rendez-vous — venez à l'heure qui vous convient et entraînez-vous à votre rythme.</p>
+      <a href="https://share.google/Uxh7sUZzZG6xII5fM" target="_blank" class="location-tag" style="text-decoration:none;">📍 F6XW+QMM, Essaouira</a>
+      <div style="margin-top:18px; display:flex; align-items:center; gap:10px;">
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:0.78rem; letter-spacing:3px; color:rgba(255,208,0,0.55); text-transform:uppercase;">Durée Moy.</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.7rem; color:var(--yellow); letter-spacing:3px;">1H30 – 2H30</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header">
+    <div class="section-tag fi">Avis Clients</div>
+    <h2 class="section-title fi d1">CE QU'ILS <span class="y">DISENT</span></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fi">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Excellent gym et sans aucun doute le meilleur d'Essaouira ! Pour 30 DH la journée, la qualité des équipements et l'espace sont vraiment impressionnants. À éviter aux heures de pointe, sinon c'est parfait. Je recommande fortement.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">A</div>
+        <div>
+          <div class="reviewer-name">Ahmad K.</div>
+          <div class="reviewer-tag">Google Review · il y a 2 ans</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fi d1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Bon équipement, staff super sympa, belle ambiance. Le ticket journalier à 30 MAD est très raisonnable, et les femmes peuvent s'entraîner en même temps que les hommes — super concept !</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">H</div>
+        <div>
+          <div class="reviewer-name">Hanna St.</div>
+          <div class="reviewer-tag">Local Guide · il y a 1 an</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fi d2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Une salle très familiale et agréable ! Nous étions en vacances à Essaouira et avons trouvé ce gym pour une séance d'un jour. Parfait. On recommande à 100%. Merci à toute l'équipe !</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">M</div>
+        <div>
+          <div class="reviewer-name">Manel M.</div>
+          <div class="reviewer-tag">Local Guide · il y a 7 mois</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-tag fi">Contact</div>
+      <h2 class="section-title fi d1">PRÊT À<br><span class="y">DEVENIR</span><br>UN WARRIOR ?</h2>
+      <p style="color:#888; font-size:0.97rem; line-height:1.8; max-width:360px;" class="fi d2">Une question sur les abonnements, les horaires, ou envie de visiter les installations ? Contactez-nous.</p>
+      <div class="contact-info-items">
+        <div class="contact-item fi">
+          <div class="contact-icon-box">📍</div>
+          <div>
+            <div class="contact-item-label">Adresse</div>
+            <div class="contact-item-value">F6XW+QMM, Essaouira, Maroc</div>
+          </div>
+        </div>
+        <div class="contact-item fi d1">
+          <div class="contact-icon-box">🕐</div>
+          <div>
+            <div class="contact-item-label">Horaires</div>
+            <div class="contact-item-value">Lun – Sam · 9h à 22h<br><span style="color:var(--gray); font-size:0.87rem;">Vendredi à partir de 14h00</span></div>
+          </div>
+        </div>
+        <div class="contact-item fi d2">
+          <div class="contact-icon-box">⭐</div>
+          <div>
+            <div class="contact-item-label">Note Google</div>
+            <div class="contact-item-value">4.4 / 5 · 31 Avis Vérifiés</div>
+          </div>
+        </div>
+      </div>
+      <div class="social-links fi d3">
+        <a href="https://www.instagram.com/warrior_fitness_pro" class="social-link" title="Instagram" target="_blank">📸</a>
+        <a href="https://share.google/Uxh7sUZzZG6xII5fM" class="social-link" title="Google Maps" target="_blank">🗺️</a>
+      </div>
+    </div>
+    <div class="contact-form-wrap fi d2">
+      <div class="form-title">NOUS ÉCRIRE</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Prénom</label>
+          <input type="text" class="form-input" placeholder="Votre prénom" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nom</label>
+          <input type="text" class="form-input" placeholder="Votre nom" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Téléphone / Email</label>
+        <input type="text" class="form-input" placeholder="+212 6XX XXX XXX ou email@..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Je suis intéressé par</label>
+        <select class="form-select">
+          <option value="">Choisir une option...</option>
+          <option>Séance d'essai (30 DH)</option>
+          <option>Abonnement 1 mois — 250 DH</option>
+          <option>Abonnement 3 mois — 700 DH</option>
+          <option>Abonnement 6 mois — 1300 DH</option>
+          <option>Abonnement 12 mois — 2500 DH</option>
+          <option>Renseignements généraux</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message (optionnel)</label>
+        <textarea class="form-textarea" placeholder="Votre message..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; justify-content:center;" onclick="alert('Message envoyé ! Nous vous contacterons bientôt. 💪')">
+        ⚡ Envoyer le Message
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">⚔ WARRIOR <span>FITNESS</span></div>
+  <div class="footer-copy">© 2025 Warrior Fitness · Essaouira, Maroc · Tous droits réservés</div>
+  <div class="footer-motto">NO PAIN · NO GAIN</div>
+</footer>
+
+<script>
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  function closeMobileNav() { mobileNav.classList.remove('open'); }
+
+  // Fade-in on scroll
+  const fis = document.querySelectorAll('.fi');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  fis.forEach(el => obs.observe(el));
+
+  // Hero entrance
+  const hc = document.getElementById('heroContent');
+  hc.style.cssText = 'opacity:0; transform:translateY(20px)';
+  setTimeout(() => { hc.style.cssText = 'transition:opacity 1s ease, transform 1s ease; opacity:1; transform:translateY(0)'; }, 150);
+
+  // Close mobile nav on outside click
+  document.addEventListener('click', (e) => {
+    if (!mobileNav.contains(e.target) && !hamburger.contains(e.target)) {
+      mobileNav.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
